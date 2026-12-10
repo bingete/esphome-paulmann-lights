@@ -596,13 +596,15 @@ std::string PaulmannLights::bytes_to_string_(const uint8_t *value, uint16_t valu
 }
 
 std::string PaulmannLights::bytes_to_hex_(const uint8_t *value, uint16_t value_len) {
+  static const char HEX_DIGITS[] = "0123456789abcdef";
   std::string output;
   output.reserve(value_len * 3);
   for (uint16_t i = 0; i < value_len; i++) {
     if (i > 0) {
       output.push_back(':');
     }
-    output += format_hex(value[i]);
+    output.push_back(HEX_DIGITS[value[i] >> 4]);
+    output.push_back(HEX_DIGITS[value[i] & 0x0F]);
   }
   return output;
 }
